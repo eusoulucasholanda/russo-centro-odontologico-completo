@@ -58,11 +58,11 @@ h2 em,h1 em{font-style:italic;color:var(--ouro)}
 .rotulo{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
 
 /* topo */
-.topo{position:fixed;inset:0 0 auto;z-index:60;color:var(--tinta);transition:background .4s,color .4s,box-shadow .4s}
-.topo .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
-.topo::before{content:"";position:absolute;inset:0 0 -36px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(251,248,242,.96),rgba(251,248,242,.75) 55%,rgba(251,248,242,0));transition:opacity .4s}
-.topo.claro::before{opacity:0}
-.topo.claro{background:rgba(243,238,228,.82);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);color:var(--tinta);box-shadow:0 1px 0 var(--linha)}
+/* topo transparente; ao rolar vira uma pílula de vidro fosco flutuando (referência: menu do riccentro.com.br) */
+.topo{position:fixed;inset:0 0 auto;z-index:60;padding:0 12px;color:var(--tinta);transition:top .4s var(--ease-out)}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;border:1px solid transparent;border-radius:999px;transition:background .4s,box-shadow .4s,border-color .4s,height .4s var(--ease-out),max-width .4s var(--ease-out),padding .4s var(--ease-out)}
+.topo.claro{top:10px}
+.topo.claro .wrap{height:62px;max-width:1140px;padding:0 10px 0 22px;background:rgba(251,248,242,.72);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-color:rgba(255,255,255,.65);box-shadow:0 20px 48px -20px rgba(18,24,38,.35),inset 0 1px 0 rgba(255,255,255,.7)}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
 .marca svg{width:34px;height:34px;flex:none}
 .marca b{display:block;font-family:var(--serifa);font-size:24px;font-weight:600;letter-spacing:.14em;line-height:1}
@@ -441,11 +441,21 @@ html:not(.js) .revela{opacity:1;transform:none}
 .dica span:nth-child(2){text-align:center}
 .dica span:last-child{text-align:right}
 .quadrante{display:none}
-.cirurgia{display:grid;gap:8px;align-items:center}
-.cirurgia .cabeca{margin-bottom:24px}
-.galeria.uma{grid-template-columns:1fr;max-width:460px}
-.galeria.uma img{aspect-ratio:4/5}
-@media(min-width:900px){.cirurgia{grid-template-columns:1.1fr .9fr;gap:64px}.cirurgia .cabeca{margin-bottom:0}.galeria.uma{justify-self:end;width:100%}.galeria.uma img{aspect-ratio:auto;height:600px}}
+.cirurgia .cabeca{margin-bottom:0;max-width:720px}
+/* rotina no centro cirúrgico: duas fileiras de fotos andando devagar, a de cima pra direita e a de baixo pra esquerda (referência: riccentro.com.br) */
+.rotina{position:relative;width:100vw;margin:44px 0 0 calc(50% - 50vw);display:flex;flex-direction:column;gap:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rotina-fila{overflow:hidden;padding:14px 0 44px;margin-bottom:-30px}
+.rotina-trilho{display:flex;width:max-content;will-change:transform;animation:rotinaDir 80s linear infinite}
+.rotina-fila.esq .rotina-trilho{animation-name:rotinaEsq;animation-duration:90s}
+.rotina-fila:hover .rotina-trilho,.rotina-fila.parada .rotina-trilho{animation-play-state:paused}
+.rotina figure{flex:none;width:190px;aspect-ratio:3/4;margin:0 14px 0 0;border-radius:18px;overflow:hidden;background:var(--noite-2);box-shadow:0 16px 30px -18px rgba(18,24,38,.5);transition:transform .5s var(--ease),box-shadow .5s;cursor:zoom-in}
+.rotina img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.rotina figure:hover,.rotina figure.ativa{transform:translateY(-6px);box-shadow:0 24px 36px -18px rgba(18,24,38,.6)}
+.rotina figure:hover img,.rotina figure.ativa img{transform:scale(1.12)}
+@media(min-width:900px){.rotina figure{width:250px;margin-right:18px}}
+@keyframes rotinaDir{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes rotinaEsq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.rotina-trilho{animation:none}.rotina-fila{overflow-x:auto}}
 .colegas{background:var(--noite);color:var(--marfim);border-radius:32px;padding:40px 24px;display:grid;gap:36px;box-shadow:var(--sombra)}
 .colegas .cabeca{margin-bottom:0}
 .colegas .cabeca .rotulo{color:var(--ouro)}
@@ -529,8 +539,8 @@ html:not(.js) .revela{opacity:1;transform:none}
 .botao{transform:translate3d(var(--tx,0px),var(--ty,0px),0)}
 .botao:hover{transform:translate3d(var(--tx,0px),calc(var(--ty,0px) - 2px),0)}
 .botao:active,.agendar:active,.abre:active{scale:.97}
-.topo{transition:background .4s,color .4s,box-shadow .4s,transform .5s var(--ease-out)}
-.topo.some{transform:translateY(-100%)}
+.topo{transition:top .4s var(--ease-out),transform .5s var(--ease-out)}
+.topo.some{transform:translateY(calc(-100% - 16px))}
 .palco::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--luz-on,0);transition:opacity .6s;background:radial-gradient(420px circle at var(--lx,50%) var(--ly,50%),rgba(169,216,242,.10),transparent 60%)}
 .js .cap > *{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out),transform .7s var(--ease-out)}
 .js .cap.ativo > *{opacity:1;transform:none}
@@ -823,11 +833,28 @@ html:not(.js) .revela{opacity:1;transform:none}
         <div class="cabeca revela">
           <p class="rotulo">Centro cirúrgico</p>
           <h2>Onde a técnica <em>acontece.</em></h2>
-          <p class="sub">Rotina de centro cirúrgico na residência em Cirurgia e Traumatologia Bucomaxilofacial, com cirurgias todos os sábados. <span class="dica-acao" data-toque="Toque na foto para ampliar." data-mouse="Clique na foto para ampliar."></span></p>
+          <p class="sub">Rotina de centro cirúrgico na residência em Cirurgia e Traumatologia Bucomaxilofacial, com cirurgias todos os sábados. <span class="dica-acao" data-toque="Toque numa foto para aproximar." data-mouse="Passe o mouse numa foto para aproximar."></span></p>
         </div>
-        <!-- Só fotos em que o Assis aparece; colegas recortados, paciente nunca aparece (pedido dele). -->
-        <div class="galeria uma revela" id="galeria">
-          <button><img src="img/assis-operando-m.jpg" srcset="img/assis-operando-m.jpg 420w, img/assis-operando.jpg 530w" sizes="(min-width: 900px) 420px, 100vw" alt="Dr. Assis Russo em cirurgia, com a touca de residente em Cirurgia Bucomaxilofacial" width="530" height="1010" loading="lazy" style="object-position:50% 20%"></button>
+        <!-- Só fotos em que o Assis aparece; colegas recortados, paciente nunca aparece (pedido dele).
+             Cada fileira é repetida pelo script até encher a tela duas vezes, pro giro não ter emenda. -->
+        <div class="rotina" id="rotina">
+          <div class="rotina-fila dir">
+            <div class="rotina-trilho">
+              <figure><img src="img/assis-rotina-01.jpg" alt="Dr. Assis Russo no centro cirúrgico" width="540" height="720" loading="lazy"></figure>
+              <figure><img src="img/assis-rotina-02.jpg" alt="Dr. Assis Russo em cirurgia, com a touca de residente em Cirurgia Bucomaxilofacial" width="540" height="720" loading="lazy"></figure>
+              <figure><img src="img/assis-rotina-03.jpg" alt="Dr. Assis Russo de perfil no centro cirúrgico" width="540" height="720" loading="lazy"></figure>
+              <figure><img src="img/assis-rotina-04.jpg" alt="Dr. Assis Russo conversando no centro cirúrgico" width="540" height="720" loading="lazy"></figure>
+              <figure><img src="img/assis-rotina-05.jpg" alt="Dr. Assis Russo no centro cirúrgico, de pijama verde" width="540" height="720" loading="lazy"></figure>
+            </div>
+          </div>
+          <div class="rotina-fila esq">
+            <div class="rotina-trilho">
+              <figure><img src="img/assis-rotina-06.jpg" alt="Dr. Assis Russo no centro cirúrgico, olhando para o lado" width="540" height="720" loading="lazy"></figure>
+              <figure><img src="img/assis-rotina-07.jpg" alt="Dr. Assis Russo concentrado durante uma cirurgia" width="540" height="720" loading="lazy"></figure>
+              <figure><img src="img/assis-rotina-08.jpg" alt="Dr. Assis Russo de máscara no centro cirúrgico" width="540" height="720" loading="lazy"></figure>
+              <figure><img src="img/assis-rotina-09.jpg" alt="Dr. Assis Russo atento no centro cirúrgico" width="540" height="720" loading="lazy"></figure>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1246,6 +1273,22 @@ html:not(.js) .revela{opacity:1;transform:none}
       botao.nextElementSibling.classList.toggle('aberta', abre);
     });
   });
+
+  // rotina no centro cirúrgico: repete as fotos até cada metade do trilho cobrir a tela,
+  // e duplica uma vez pro giro de -50% fechar sem emenda. No toque, a foto aproxima e a fileira para.
+  document.querySelectorAll('.rotina-trilho').forEach((trilho) => {
+    const base = [...trilho.children];
+    const alvo = Math.max(screen.width, innerWidth, 1280) * 1.15;
+    while (trilho.scrollWidth < alvo) base.forEach((f) => trilho.appendChild(f.cloneNode(true)));
+    [...trilho.children].forEach((f) => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); trilho.appendChild(c); });
+    [...trilho.children].forEach((f, i) => { if (i >= base.length) f.setAttribute('aria-hidden', 'true'); });
+  });
+  document.querySelectorAll('.rotina figure').forEach((f) => f.addEventListener('click', () => {
+    const fila = f.closest('.rotina-fila'), ja = f.classList.contains('ativa');
+    document.querySelectorAll('.rotina figure.ativa').forEach((o) => o.classList.remove('ativa'));
+    document.querySelectorAll('.rotina-fila.parada').forEach((o) => o.classList.remove('parada'));
+    if (!ja) { f.classList.add('ativa'); fila.classList.add('parada'); }
+  }));
 
   // galeria em tela cheia
   const fotos = [...document.querySelectorAll('#galeria button')];
