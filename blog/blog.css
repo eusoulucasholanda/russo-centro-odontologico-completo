@@ -1,0 +1,60 @@
+:root{
+  --noite:#070B12;--marfim:#F3EEE4;--papel:#FBF8F2;--fundo:#F1ECE2;--tinta:#121826;--cinza:#596070;--linha:#E2DACB;
+  --ouro:#C8A46A;--ouro-escuro:#8A6A33;
+  --serifa:"Cormorant",Georgia,serif;--sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--fundo);color:var(--tinta);line-height:1.65;font-size:17px}
+a{color:var(--ouro-escuro)}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.topo{position:sticky;top:0;z-index:10;background:rgba(251,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marca{display:flex;flex-direction:column;text-decoration:none;color:var(--tinta);line-height:1.1}
+.marca b{font-family:var(--serifa);font-size:24px;font-weight:600;letter-spacing:.14em}
+.marca small{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cinza)}
+.topo nav{display:flex;gap:18px;font-size:14px}
+.topo nav a{color:var(--tinta);text-decoration:none}
+.topo nav a:hover{color:var(--ouro-escuro)}
+.botao{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--ouro);color:var(--noite);font-weight:600;font-size:15px;text-decoration:none}
+.botao:hover{filter:brightness(1.05)}
+.rotulo{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro-escuro)}
+h1,h2,h3{font-family:var(--serifa);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+h1 em,h2 em{color:var(--ouro-escuro)}
+
+/* índice do blog */
+.capa{padding:72px 0 40px}
+.capa h1{font-size:clamp(40px,6vw,72px);margin:14px 0 16px;max-width:16ch}
+.capa p{color:var(--cinza);max-width:60ch}
+.lista{display:grid;gap:16px;padding-bottom:96px}
+.post{display:grid;gap:10px;background:var(--papel);border:1px solid var(--linha);border-radius:24px;padding:28px;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s}
+.post:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(18,24,38,.35)}
+.post h2{font-size:clamp(26px,3vw,34px)}
+.post p{color:var(--cinza);font-size:15.5px}
+.post span{font-size:14px;font-weight:600;color:var(--ouro-escuro)}
+@media(min-width:900px){.lista{grid-template-columns:repeat(3,1fr)}}
+
+/* artigo */
+.artigo{max-width:720px;margin:0 auto;padding:64px 0 40px}
+.artigo h1{font-size:clamp(36px,5.4vw,60px);margin:14px 0 18px}
+.artigo .linha-fina{font-size:19px;color:var(--cinza);margin-bottom:24px}
+.autor{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--cinza);padding:16px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);margin-bottom:36px}
+.autor b{color:var(--tinta);font-weight:600}
+.artigo h2{font-size:clamp(28px,3.4vw,36px);margin:44px 0 14px}
+.artigo p{margin-bottom:16px}
+.artigo ul{margin:0 0 18px 22px}
+.artigo li{margin-bottom:8px}
+.artigo .tecnico{background:var(--papel);border:1px solid var(--linha);border-left:3px solid var(--ouro);border-radius:14px;padding:18px 20px;margin:24px 0;font-size:15.5px}
+.artigo .tecnico b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-escuro);margin-bottom:6px}
+.aviso{font-size:14px;color:var(--cinza);background:var(--papel);border-radius:14px;padding:16px 20px;margin:36px 0}
+.chamada{background:var(--noite);color:var(--marfim);border-radius:24px;padding:32px;margin:40px 0;display:grid;gap:14px}
+.chamada h2{margin:0;color:var(--marfim);font-size:30px}
+.chamada p{color:rgba(243,238,228,.8);margin:0}
+.fontes{font-size:14px;color:var(--cinza)}
+.fontes h2{font-size:24px;margin-top:40px}
+.fontes li{margin-bottom:6px}
+.voltar{display:inline-block;margin-bottom:8px;font-size:14px;text-decoration:none}
+footer{background:var(--noite);color:rgba(243,238,228,.6);font-size:13px;padding:32px 0 48px}
+footer p + p{margin-top:8px}
+footer a{color:var(--ouro)}
+@media(max-width:500px){.marca b{font-size:21px}.marca small{font-size:9px;letter-spacing:.2em;white-space:nowrap}.topo nav{gap:12px;font-size:13px}}
