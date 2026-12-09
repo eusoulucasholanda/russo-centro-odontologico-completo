@@ -97,6 +97,18 @@ h2 em,h1 em{font-style:italic;color:var(--ouro)}
 .moldura::after{content:"";position:absolute;inset:5px;border:1px solid rgba(18,24,38,.07)}
 .legenda{position:absolute;z-index:3;right:max(28px,calc((100vw - 1200px) / 2 + 28px));bottom:28px;font-family:var(--serifa);font-style:italic;font-size:17px;color:var(--cinza);text-align:right;line-height:1.3;max-width:min(360px,60vw);transition:opacity .4s}
 .legenda b{font-style:normal;font-weight:600;color:var(--tinta);margin-right:6px}
+.giro{position:absolute;z-index:4;right:max(28px,calc((100vw - 1200px) / 2 + 28px));bottom:74px;display:none;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--linha);background:rgba(251,248,242,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:13px;font-weight:500;color:var(--cinza);pointer-events:none;transition:color .3s,border-color .3s}
+.com-3d .giro{display:inline-flex}
+.giro svg{width:16px;height:16px;color:var(--ouro-escuro);flex:none}
+.giro .volta{display:none}
+.giro.girado{pointer-events:auto;color:var(--tinta);border-color:var(--ouro);cursor:pointer}
+.giro.girado .dica-acao{display:none}.giro.girado .volta{display:inline}
+.com-3d .palco{cursor:grab;touch-action:pan-y}
+.com-3d .palco.arrastando{cursor:grabbing}
+.palco.arrastando .capitulos{-webkit-user-select:none;user-select:none}
+@media(max-width:899px){.giro{top:126px;bottom:auto;right:20px;min-height:36px;padding:6px 13px;font-size:12px}}
+.capitulos{transition:opacity .5s var(--ease)}
+@media(min-width:900px){.palco.girado .capitulos{opacity:.12}}
 .vinheta{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--papel) 0%,rgba(251,248,242,.94) 34%,rgba(251,248,242,0) 56%)}
 @media(min-width:900px){
   .moldura{inset:92px 24px 24px}
@@ -474,6 +486,24 @@ html:not(.js) .revela{opacity:1;transform:none}
   .dica{display:none}
 }
 @media(min-width:960px){.arcada{grid-template-columns:1fr 420px;align-items:center;padding:56px;gap:40px 56px}.arcada-texto{grid-column:1;grid-row:1}.painel{grid-column:2;grid-row:1;min-height:250px}.boca-moldura{grid-column:1 / -1;grid-row:2}.fileira{gap:4px}.dente.meio{margin-right:12px}.boca{gap:6px}}
+/* arcada 3D: os mesmos dentes da prancha, dentro da maxila e da mandíbula em raio X */
+.arcada3d{display:none;position:relative;width:100%;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#fff 0%,rgba(255,255,255,0) 72%);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.tem-3d .arcada3d{display:block}
+.arcada3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+.arcada3d.arrastando{cursor:grabbing}
+.arcada3d.sobre{cursor:pointer}
+.arcada-nums{position:absolute;inset:0;pointer-events:none}
+.arcada-nums span{position:absolute;left:0;top:0;margin:-10px 0 0 -12px;min-width:24px;padding:2px 5px;border-radius:999px;background:rgba(251,248,242,.86);font-size:11px;font-weight:600;line-height:16px;text-align:center;color:var(--tinta);font-variant-numeric:tabular-nums;opacity:0;transition:background .3s,color .3s}
+.arcada-nums span.siso{color:var(--ouro-escuro)}
+.arcada-nums span.ativo{background:var(--ouro);color:#fff}
+.tem-3d .dente svg{display:none}
+.tem-3d .dente{min-height:34px;justify-content:center;padding:0;border:1px solid var(--linha);border-radius:10px;background:var(--marfim)}
+.tem-3d .dente[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.tem-3d .fileira{gap:4px;align-items:stretch}
+.tem-3d .boca{gap:6px}
+.tem-3d .dente.meio{margin-right:0}
+@media(min-width:960px){.arcada.tem-3d{grid-template-columns:1fr 400px;align-items:start}.tem-3d .arcada-texto{grid-column:1 / -1;grid-row:1}.tem-3d .boca-moldura{grid-column:1;grid-row:2}.tem-3d .painel{grid-column:2;grid-row:2;position:sticky;top:100px}}
+@media(max-width:599px){.arcada3d{aspect-ratio:1 / 1.05}.arcada-nums span{min-width:20px;margin:-8px 0 0 -10px;padding:1px 4px;font-size:10px;line-height:14px}}
 
 /* você sabia: cartões que viram */
 .fatos{display:grid;gap:14px}
@@ -583,6 +613,7 @@ html:not(.js) .revela{opacity:1;transform:none}
       <span class="etq seio" data-etq="seio"><i></i><b>Seio maxilar</b></span>
     </div>
     <div class="vinheta"></div>
+    <button class="giro" id="giro" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span class="dica-acao" data-toque="Deslize para o lado para girar" data-mouse="Arraste para girar o crânio"></span><span class="volta">Voltar à posição</span></button>
 
     <div class="capitulos">
       <article class="cap ativo" data-cap="0" data-legenda="Crânio, vista anterior">
@@ -650,6 +681,7 @@ html:not(.js) .revela{opacity:1;transform:none}
         </div>
         <div class="boca-moldura">
           <p class="chama-toque" id="chamaDentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V4a1.5 1.5 0 0 1 3 0v6m0-1.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L3.4 15a1.6 1.6 0 0 1 2.4-2.1L9 15.5"/></svg><span class="dica-acao" data-toque="Toque num dente para ver as raízes e o que ele pede" data-mouse="Passe o mouse ou clique num dente para ver as raízes e o que ele pede"></span></p>
+          <div class="arcada3d" id="arcada3d" aria-hidden="true"><canvas></canvas><div class="arcada-nums"></div></div>
           <div class="boca" id="boca" role="group" aria-label="Arcada dentária: 32 dentes numerados"></div>
           <p class="dica"><span>Direita do paciente</span><span>Arcada superior em cima, inferior embaixo</span><span>Esquerda do paciente</span></p>
         </div>
@@ -1126,6 +1158,15 @@ html:not(.js) .revela{opacity:1;transform:none}
       painel.classList.remove('troca'); void painel.offsetWidth; painel.classList.add('troca');
       if (ativo) ativo.setAttribute('aria-pressed', 'false');
       ativo = botao; botao.setAttribute('aria-pressed', 'true');
+      // avisa a arcada 3D (ela acende o dente e vira para ele)
+      window.__denteAtivo = n;
+      document.dispatchEvent(new CustomEvent('dente-ativo', { detail: { n, vira: !window.__semVirar } }));
+    };
+    // a arcada 3D escolhe um dente como se fosse o botão dele, sem virar a câmera
+    window.__escolheDente = (n) => {
+      const b = boca.querySelector('[data-n="' + n + '"]');
+      if (!b) return;
+      window.__semVirar = true; b.click(); window.__semVirar = false;
     };
     const cima = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
     const baixo = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38];
@@ -1142,6 +1183,7 @@ html:not(.js) .revela{opacity:1;transform:none}
         b.className = 'dente' + (p === 8 ? ' siso' : '') + (n === 11 || n === 41 ? ' meio' : '');
         b.innerHTML = desenha(sup, p) + '<span>' + n + '</span>';
         b.style.setProperty('--i', k++);
+        b.dataset.n = n;
         b.setAttribute('aria-pressed', 'false');
         b.setAttribute('aria-label', 'Dente ' + n + ', ' + posicao[p] + ' ' + lado[Math.floor(n / 10)]);
         b.addEventListener('click', () => {
@@ -1440,6 +1482,180 @@ const QUADROS = [
   { alvo: [8, -26, 0], dist: 345, giro: 1.42, incl: .05, osso: .5, raio: 1, num: 0, est: 1, rotulos: 0 },
 ];
 
+// ===== Os 32 dentes em 3D (pedido do Assis em 24/11): os mesmos dentes da prancha, na maxila e na mandíbula =====
+function montarArcada({ ossos, boca }) {
+  const caixa = document.getElementById('arcada3d');
+  if (!caixa) return;
+  const arcadaEl = caixa.closest('.arcada');
+  const tela = caixa.querySelector('canvas'), camadaNums = caixa.querySelector('.arcada-nums');
+  const r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, leve ? 1.6 : 2));
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.setClearColor(0xFBF8F2, 0);
+  const cena = new THREE.Scene();
+  cena.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r), .04).texture;
+  cena.add(new THREE.HemisphereLight(0xffffff, 0xcdbb9c, 1.25));
+  const l1 = new THREE.DirectionalLight(0xffffff, 1.6); l1.position.set(200, 260, 380); cena.add(l1);
+  const l2 = new THREE.DirectionalLight(0xfff0d8, .7); l2.position.set(-260, 80, -200); cena.add(l2);
+  const cam = new THREE.PerspectiveCamera(24, 1.6, 10, 3000);
+
+  // boca entreaberta: maxila e dentes de cima sobem, mandíbula e dentes de baixo descem
+  const ABRE = 6;
+  const sup = new THREE.Group(), inf = new THREE.Group();
+  sup.position.y = ABRE; inf.position.y = -ABRE;
+  cena.add(sup, inf);
+
+  const uR = { value: 1 };
+  const osso = (id, grupo) => {
+    if (!ossos[id]) return;
+    const mat = new THREE.MeshStandardMaterial({ color: CORES[id], roughness: .74, metalness: 0, envMapIntensity: .45, transparent: true, opacity: .6, depthWrite: false });
+    mat.onBeforeCompile = (sh) => {
+      sh.uniforms.uRaio = uR;
+      sh.fragmentShader = 'uniform float uRaio;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  float borda = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition)));\n  gl_FragColor.a *= mix(1.0, .1 + .95 * pow(borda, 1.5), uRaio);');
+    };
+    const m = new THREE.Mesh(ossos[id].geometry, mat);
+    m.renderOrder = 2;
+    grupo.add(m);
+  };
+  osso('maxila', sup); osso('mandibula', inf);
+
+  // nervo alveolar inferior e seio maxilar, discretos
+  const matN = new THREE.MeshStandardMaterial({ color: 0xE9B92F, emissive: 0xF2C230, emissiveIntensity: .3, roughness: .45, transparent: true, opacity: .8 });
+  const matS = new THREE.MeshPhysicalMaterial({ color: 0x5E9FD6, emissive: 0x3C86CC, emissiveIntensity: .2, roughness: .2, transparent: true, opacity: .14, depthWrite: false, side: THREE.DoubleSide });
+  const copia = (orig, mat, grupo) => orig.children.forEach((t) => {
+    const m = new THREE.Mesh(t.geometry, mat);
+    m.position.copy(t.position); m.rotation.copy(t.rotation); m.scale.copy(t.scale);
+    grupo.add(m);
+  });
+  copia(boca.nervos, matN, inf); copia(boca.seios, matS, sup);
+
+  const matSel = new THREE.MeshPhysicalMaterial({ color: 0xE9C98A, emissive: 0xC8A46A, emissiveIntensity: .45, roughness: .35, clearcoat: .5, clearcoatRoughness: .3, envMapIntensity: .6 });
+  const itens = boca.dentes.map((d) => {
+    const ehSup = d.fdi < 30, off = new THREE.Vector3(0, ehSup ? ABRE : -ABRE, 0);
+    const m = new THREE.Mesh(d.mesh.geometry, boca.matEsmalte);
+    m.matrixAutoUpdate = false;
+    m.matrix.copy(d.mesh.matrix);
+    (ehSup ? sup : inf).add(m);
+    const el = document.createElement('span');
+    el.textContent = d.fdi;
+    if (d.fdi % 10 === 8) el.className = 'siso';
+    camadaNums.appendChild(el);
+    return { fdi: d.fdi, sup: ehSup, m, el, ponta: d.ponta.clone().add(off), colo: d.colo.clone().add(off), fora: d.fora.clone() };
+  });
+  const porN = Object.fromEntries(itens.map((t) => [t.fdi, t]));
+  const malhas = itens.map((t) => t.m);
+
+  // câmera em órbita em volta do meio da arcada
+  const alvo = new THREE.Vector3(0, -34, 4);
+  let g = .55, inc = .28, gT = g, iT = inc, dist = 220, w = 1, h = 1, sujo = true;
+  const ajusta = () => {
+    w = caixa.clientWidth; h = caixa.clientHeight;
+    if (!w || !h) return;
+    r.setSize(w, h, false);
+    cam.aspect = w / h;
+    const t = 2 * Math.tan(12 * Math.PI / 180);
+    dist = Math.max(100 / t, (w < 600 ? 112 : 128) / (t * cam.aspect));
+    cam.updateProjectionMatrix();
+    sujo = true;
+  };
+  new ResizeObserver(ajusta).observe(caixa);
+  ajusta();
+
+  // dente escolhido: acende em dourado e, se veio da fileira de números, a arcada vira para ele
+  let sel = null;
+  const escolhe = (n, vira) => {
+    const t = porN[n];
+    if (!t) return;
+    if (sel) { sel.m.material = boca.matEsmalte; sel.el.classList.remove('ativo'); }
+    sel = t; t.m.material = matSel; t.el.classList.add('ativo');
+    if (vira) {
+      const ang = limita(Math.atan2(t.colo.x, t.colo.z - 2), -1.5, 1.5);
+      gT = ang + 2 * Math.PI * Math.round((g - ang) / (2 * Math.PI));
+      iT = t.sup ? .12 : .34;
+    }
+    sujo = true;
+  };
+  document.addEventListener('dente-ativo', (e) => escolhe(e.detail.n, e.detail.vira));
+  if (window.__denteAtivo) escolhe(window.__denteAtivo, false);
+
+  // arrastar gira; toque ou clique sem arrastar escolhe o dente
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const acha = (x, y) => {
+    const b = caixa.getBoundingClientRect();
+    ndc.set(((x - b.left) / b.width) * 2 - 1, -((y - b.top) / b.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(malhas, false)[0];
+    return hit ? itens[malhas.indexOf(hit.object)] : null;
+  };
+  let toque = null;
+  caixa.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    toque = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moveu: false };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!toque || e.pointerId !== toque.id) {
+      // passar o mouse por cima de um dente mostra a mãozinha
+      if (!toque && e.pointerType === 'mouse' && caixa.contains(e.target)) caixa.classList.toggle('sobre', !!acha(e.clientX, e.clientY));
+      return;
+    }
+    if (!toque.moveu && Math.hypot(e.clientX - toque.x0, e.clientY - toque.y0) > 6) { toque.moveu = true; caixa.classList.add('arrastando'); }
+    if (!toque.moveu) return;
+    const k = Math.PI / Math.max(380, w * .9);
+    gT -= (e.clientX - toque.x) * k;
+    iT = limita(iT + (e.clientY - toque.y) * k, -1.2, 1.2);
+    toque.x = e.clientX; toque.y = e.clientY;
+    sujo = true;
+  });
+  const solta = (e) => {
+    if (!toque || e.pointerId !== toque.id) return;
+    if (e.type === 'pointerup' && !toque.moveu) {
+      const t = acha(e.clientX, e.clientY);
+      if (t && window.__escolheDente) window.__escolheDente(t.fdi);
+    }
+    toque = null;
+    caixa.classList.remove('arrastando');
+  };
+  addEventListener('pointerup', solta);
+  addEventListener('pointercancel', solta);
+
+  // números em cima de cada dente, só dos que estão virados para a câmera
+  const tmp = new THREE.Vector3(), olhar = new THREE.Vector3();
+  const desenha = () => {
+    cam.position.set(Math.sin(g) * Math.cos(inc), Math.sin(inc), Math.cos(g) * Math.cos(inc)).multiplyScalar(dist).add(alvo);
+    cam.lookAt(alvo);
+    r.render(cena, cam);
+    for (const t of itens) {
+      const frente = olhar.copy(cam.position).sub(t.colo).normalize().dot(t.fora);
+      const vis = t === sel ? 1 : limita((frente - .05) / .25);
+      tmp.copy(t.ponta).project(cam);
+      const x = (tmp.x * .5 + .5) * w, y = (-tmp.y * .5 + .5) * h;
+      const dentro = x > 10 && x < w - 10 && y > 10 && y < h - 10;
+      t.el.style.opacity = dentro ? vis.toFixed(3) : 0;
+      t.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    }
+  };
+  let visivel = false, rodando = false;
+  const quadro = () => {
+    if (!visivel) { rodando = false; return; }
+    const dg = gT - g, di = iT - inc;
+    if (Math.abs(dg) + Math.abs(di) > 1e-4) { const f = semMovimento ? 1 : .12; g += dg * f; inc += di * f; sujo = true; }
+    if (sujo) { sujo = false; desenha(); }
+    requestAnimationFrame(quadro);
+  };
+  new IntersectionObserver(([e]) => {
+    visivel = e.isIntersecting;
+    if (visivel && !rodando) { rodando = true; sujo = true; requestAnimationFrame(quadro); }
+  }).observe(caixa);
+
+  // deu certo: a arcada 3D substitui o desenho, e a fileira vira só os números
+  arcadaEl.classList.add('tem-3d');
+  ajusta(); desenha();
+  const chama = document.querySelector('#chamaDentes .dica-acao');
+  if (chama) chama.textContent = matchMedia('(hover: hover) and (pointer: fine)').matches
+    ? 'Clique num dente ou arraste para girar a arcada'
+    : 'Toque num dente ou deslize para o lado para girar';
+}
+
 async function iniciar() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, leve ? 1.6 : 1.75));
@@ -1520,14 +1736,14 @@ async function iniciar() {
   });
 
   const tmp = new THREE.Vector3(), olhar = new THREE.Vector3();
-  let largura = 1, altura = 1;
+  let largura = 1, altura = 1, fadeGiro = 1;
   const naTela = (v) => {
     tmp.copy(v).project(camera);
     return { x: (tmp.x * .5 + .5) * largura, y: (-tmp.y * .5 + .5) * altura, atras: tmp.z > 1 };
   };
   const posicionaEtiquetas = (s) => {
     etiquetas.forEach((e) => {
-      const o = e.on(s);
+      const o = e.on(s) * fadeGiro;
       if (o <= .01) { e.el.style.opacity = 0; return; }
       const p = naTela(e.v);
       const w = e.el.offsetWidth, limite = largura - 20;
@@ -1580,14 +1796,58 @@ async function iniciar() {
     });
   }
 
+  // giro livre (pedido do Assis em 24/11): arrastar com o mouse, ou deslizar de lado no celular, gira o crânio pra qualquer lado
+  let gU = 0, iU = 0, gS = 0, iS = 0, vg = 0, vi = 0, arrasta = null, pGiro = 0, pAgora = 0, girado = false;
+  const botaoGiro = document.getElementById('giro');
+  const voltaGiro = () => { gU = iU = vg = vi = 0; gS = Math.atan2(Math.sin(gS), Math.cos(gS)); };
+  botaoGiro.addEventListener('click', voltaGiro);
+  palco.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('.cap, .trilho, .topo, a, button')) return;
+    arrasta = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+    vg = vi = 0;
+    palco.classList.add('arrastando');
+  });
+  addEventListener('pointermove', (e) => {
+    if (!arrasta || e.pointerId !== arrasta.id) return;
+    const agora = performance.now(), dt = Math.max(8, agora - arrasta.t);
+    const k = Math.PI / Math.max(420, Math.min(largura, 1400) * .6);
+    const dg = -(e.clientX - arrasta.x) * k, di = (e.clientY - arrasta.y) * k;
+    gU += dg; iU = limita(iU + di, -1.6, 1.6);
+    vg = dg * 16 / dt; vi = di * 16 / dt;
+    arrasta.x = e.clientX; arrasta.y = e.clientY; arrasta.t = agora;
+  });
+  const solta = (e) => {
+    if (!arrasta || e.pointerId !== arrasta.id) return;
+    if (e.type === 'pointercancel' || semMovimento || performance.now() - arrasta.t > 80) vg = vi = 0;
+    arrasta = null; pGiro = pAgora;
+    palco.classList.remove('arrastando');
+  };
+  addEventListener('pointerup', solta);
+  addEventListener('pointercancel', solta);
+  const passoGiro = (p) => {
+    pAgora = p;
+    if (!arrasta && (vg || vi)) {
+      gU += vg; iU = limita(iU + vi, -1.6, 1.6); vg *= .93; vi *= .93;
+      if (Math.abs(vg) + Math.abs(vi) < 1e-4) vg = vi = 0;
+    }
+    // rolou para outra prancha: o crânio volta sozinho para o ângulo dela
+    if (!arrasta && (gU || iU) && Math.abs(p - pGiro) > .5 / N) voltaGiro();
+    gS += (gU - gS) * .16; iS += (iU - iS) * .16;
+    const fora = Math.abs(gU) + Math.abs(iU) > .05;
+    if (fora !== girado) { girado = fora; botaoGiro.classList.toggle('girado', fora); palco.classList.toggle('girado', fora); botaoGiro.tabIndex = fora ? 0 : -1; }
+    fadeGiro = limita(1 - (Math.abs(Math.atan2(Math.sin(gS), Math.cos(gS))) + Math.abs(iS)) / .45);
+  };
+
   const relogio = new THREE.Clock();
   const aplica = (p) => {
     const s = mistura(p);
     const tempo = relogio.getElapsedTime();
     const vivo = semMovimento || modoPrint ? 0 : 1;
+    passoGiro(p);
     mxS += (mx - mxS) * .06; myS += (my - myS) * .06;
-    const giro = s.giro + vivo * (Math.sin(tempo * .35) * .05 * s.rotulos + mxS * .16);
-    const incl = s.incl + vivo * myS * .08;
+    const livre = arrasta || girado ? 0 : 1;
+    const giro = s.giro + gS + vivo * livre * (Math.sin(tempo * .35) * .05 * s.rotulos + mxS * .16);
+    const incl = limita(s.incl + iS + vivo * livre * myS * .08, -1.35, 1.35);
     const perto = largura < 600 ? 1 - .1 * s.raio : 1;
     camera.position.set(Math.sin(giro) * Math.cos(incl), Math.sin(incl), Math.cos(giro) * Math.cos(incl)).multiplyScalar(s.dist * perto).add(alvo);
     camera.lookAt(alvo);
@@ -1658,6 +1918,7 @@ async function iniciar() {
     if (visivel && !rodando) { rodando = true; requestAnimationFrame(quadro); }
   }).observe(jornada);
   aplica(suaveP);
+  try { montarArcada({ ossos, boca }); } catch (e) { console.warn('arcada 3D indisponível', e); }
   document.documentElement.classList.add('com-3d');
   window.pronto = true;
 }
